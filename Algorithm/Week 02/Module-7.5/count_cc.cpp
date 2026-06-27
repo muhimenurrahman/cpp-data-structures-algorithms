@@ -1,0 +1,36 @@
+#include<bits/stdc++.h>
+using namespace std;
+int const N = 1e3+5;
+vector<int> adj[N];
+bool visited[N];
+bool dfs(int u)
+{
+    
+    visited[u]=true;
+    for(int v:adj[u])
+    {
+        if(visited[v]) continue;
+        dfs(v);
+    }
+}
+int main()
+{
+    int n,m;
+    cin>>n>>m;
+    for(int i=1;i<=m;i++)
+    {
+        int u,v;
+        cin>>u>>v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+    int cc=0;
+    for(int i=1;i<=n;i++)
+    {
+        if(visited[i]==true) continue;
+        dfs(i);
+        cc++;
+    }
+    cout<<cc;
+    return 0;
+}

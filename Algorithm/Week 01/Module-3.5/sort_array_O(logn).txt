@@ -1,0 +1,48 @@
+class Solution {
+public:
+    void merge(int l, int r, int mid,vector<int>& nums)
+    {
+        int left_sz = mid-l+1;
+        int right_sz = r-mid;
+        vector<int>l_v(left_sz+1);
+        vector<int>r_v(right_sz+1);
+        l_v[left_sz]=INT_MAX;
+        r_v[right_sz]=INT_MAX;
+        for(int i=0;i<left_sz;i++)
+        {
+            l_v[i]=nums[l+i];
+        }
+        for(int i=0;i<right_sz;i++)
+        {
+            r_v[i]=nums[mid+1+i];
+        }
+        int l_inx=0;
+        int r_inx=0;
+        for(int i = l;i<=r;i++)
+        {
+            if(l_v[l_inx]<=r_v[r_inx])
+            {
+                nums[i] = l_v[l_inx];
+                l_inx++;
+            }
+            else
+            {
+                nums[i] = r_v[r_inx];
+                r_inx++;
+            }
+        }
+    }
+    void merge_sort(int l, int r,vector<int>& nums)
+    {
+        if(l==r) return ;
+        int mid = (l+r)/2;
+        merge_sort(l,mid,nums);
+        merge_sort(mid+1,r,nums);
+        merge(l,r,mid,nums);
+    }
+    vector<int> sortArray(vector<int>& nums) 
+    {
+        merge_sort(0,nums.size()-1,nums);
+        return nums;
+    }
+};

@@ -1,0 +1,28 @@
+class Solution {
+public:
+    int dp[1001];
+    int custom(int i, vector<int>& cost)
+    {
+        if(i>=cost.size())
+        {
+            return 0;
+        }
+        if(dp[i]!=-1) return dp[i];
+        else
+        {
+            int op1 = custom(i+1,cost)+cost[i];
+            int op2 = custom(i+2,cost)+cost[i];
+            return dp[i] = min(op1,op2);
+        }
+    }
+    int minCostClimbingStairs(vector<int>& cost) 
+    {
+        for(int i=0;i<=cost.size();i++)
+        {
+            dp[i]=-1;
+        }
+        int ans1 = custom(0,cost);
+        int ans2 = custom(1,cost);
+        return min(ans1,ans2);
+    }
+};

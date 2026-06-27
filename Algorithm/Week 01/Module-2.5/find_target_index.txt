@@ -1,0 +1,18 @@
+class Solution {
+public:
+    vector<int> targetIndices(vector<int>& nums, int target) 
+    {
+        vector<int>v;
+        sort(nums.begin(),nums.end());
+        int inx=0;
+        for(int val:nums)
+        {
+            if(val==target)
+            {
+                v.push_back(inx);
+            }
+            inx++;
+        }
+        return v;
+    }
+};

@@ -1,0 +1,16 @@
+#include <bits/stdc++.h> 
+int findSecondLargest(int n, vector<int> &arr)
+{
+    sort(arr.begin(),arr.end());
+    int mx = arr.back();
+    if(arr.back()==arr.front())
+    {
+        return -1;
+    }
+    else
+    {
+        while(arr.back()==mx) arr.pop_back();
+        return arr.back();
+    }
+
+}

@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# C/C++ compiled files
+*.exe
+*.out
+*.bin
+
+# input/output test files
+input.txt
+output.txt
+
+# temporary files
+tempCodeRunnerFile.*
+
+# Competitive programming helper files
+.cph/
+
+# Build/debug output folders
+output/
+*.dSYM/
+
+# Specific compiled executable without extension
+Algorithm/Week 01/Module-3/Merge_sort_Descending
